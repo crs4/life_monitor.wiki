@@ -8,14 +8,34 @@ If present in the RO-Crate, the `test` directory must contain a file named as fo
 
 `test-metadata.jsonld`
 
-## Test specification example
+## Use cases
 
-The supported use cases are:
+Several scenarios are possible, according to whether:
 
-1. Workflow registered on WFHub as a link to an external repository (e.g., GitHub), tested externally. In this case, the workflow is already being tested on an external service (e.g., an external Jenkins instance), and LM acts as an intermediary to collect and report test results.
-1. Workflow uploaded to WFHub, tested internally (e.g, a test project is run on a Jenkins instance managed by LM).
+* the workflow has been registered to WFHub as
+  * a Workflow RO-Crate (including the `test` directory)
+  * an individual file
+* the workflow has been registered via
+  * file upload
+  * remote URL
+* the workflow is tested
+  * externally: the workflow is already being tested on an external service (e.g., a Jenkins instance), and LM acts as an intermediary to collect and report test results
+  * internally: a test project defined according to the test metadata is run on a CI (e.g., Jenkins) instance managed by LM
 
-### Example use case 1: external repository, external test service
+**The main use case we are considering is the one where the workflow has been registered to WFHub as an RO-Crate and is tested internally.**
+
+From the LM perspective it does not matter whether the workflow has been registered via an upload or a link to an external resource, since it's always possible to get it as an RO-Crate from the WFHub. In the case of a workflow registered as an RO-Crate, the test metadata can be provided by the crate creator in its final form as described here. For workflows registered as individual files, the user would need a way to specify the extra test data and metadata, which would then be included in the RO-Crate by WFHub. WFHub could enable this in several ways:
+
+* when only `test-metadata.jsonld` is needed (e.g., in the case of external testing), an extra file upload (or remote URL) slot could be provided. For external testing, specifying the CI URL alone could be sufficient (e.g., `https://jenkins.foo.bar/job/wftests`).
+* when a full `test` directory tree is needed:
+  * file upload is still viable, e.g., as a tar or zip archive
+  * the remote URL slot could point to the test directory on the repository
+
+As far as this spec is concerned, the only relevant distinction is between internal and external testing, since the assumption is that a Workflow RO-Crate containing test information can always be obtained from the WFHub. However, the case where the workflow has been registered as an RO-Crate is already supported by WFHub, since in this case the RO-Crate is built by the user that registers the workflow and can be structured as specified here.
+
+## Test specification examples
+
+### External test service
 
 ```json
 {
@@ -40,11 +60,9 @@ The supported use cases are:
 }
 ```
 
-### Example use case 2a: workflow on WFHub, internal test service
+### Test specification (internal testing)
 
-Example for a case where the test is defined.
-
-With embedded specification (`payload`):
+Embedded specification (`payload`):
 
 ```json
 {
@@ -70,7 +88,7 @@ With embedded specification (`payload`):
 }
 ```
 
-With reference to specification on another file (`path`):
+Specification in a separate file (`path`):
 
 ```json
 {
@@ -93,45 +111,9 @@ With reference to specification on another file (`path`):
 }
 ```
 
-### Example use case 2b: workflow on WFHub, internal test service
+### Both test service and test specification are present
 
-Example specification for a case where the test is defined and also a test service (e.g., Jenkins) where that test runs and can be monitored.
-
-With embedded specification (`payload`):
-
-```json
-{
-    "tmpformat": "ro/workflow/test-metadata/0.1",
-    "@id": "test-metadata.jsonld",
-    "test": [
-	{
-  	    "name": "dtests",
-  	    "instance": [
-    		{
-      		    "name": "dtests",
-      		    "service": {
-        		"type": "jenkins",
-        		"url": "http://172.30.10.90:8080/",
-			"resource": "job/dtests/"
-      		    }
-    		}
-  	    ],
-  	    "specification": {
-		"test_engine": {
-		    "type": "planemo",
-		    "version": ">1",
-		},
-		"payload": {
-		    "content": "- doc: my test\n  job: my_job.yml\n  outputs:\n	out1:\n  	path: test-data/exp1.txt\n	out2:\n  	path: test-data/exp2.txt\n",
-		    "encoding": "none"
-		}
-            }
-	}
-    ]
-}
-```
-
-With reference to specification on another file (`path`):
+Shown with separate file spec, but embedded payload is also possible.
 
 ```json
 {
