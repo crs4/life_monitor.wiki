@@ -26,7 +26,7 @@ Several scenarios are possible, according to whether:
 
 From the LM perspective it does not matter whether the workflow has been registered via an upload or a link to an external resource, since it's always possible to get it as an RO-Crate from the WFHub. In the case of a workflow registered as an RO-Crate, the test metadata can be provided by the crate creator in its final form as described here. For workflows registered as individual files, the user would need a way to specify the extra test data and metadata, which would then be included in the RO-Crate by WFHub. WFHub could enable this in several ways:
 
-* when only `test-metadata.jsonld` is needed (e.g., in the case of external testing), an extra file upload (or remote URL) slot could be provided. For external testing, specifying the CI URL alone could be sufficient (e.g., `https://jenkins.foo.bar/job/wftests`).
+* when only `test-metadata.jsonld` is needed (e.g., in the case of external testing), an extra file upload (or remote URL) slot could be provided.
 * when a full `test` directory tree is needed:
   * file upload is still viable, e.g., as a tar or zip archive
   * the remote URL slot could point to the test directory on the repository
@@ -54,15 +54,15 @@ As far as this spec is concerned, the only relevant distinction is between inter
       		    }
     		}
   	    ],
-  	    "specification": {}
+  	    "definition": {}
 	}
     ]
 }
 ```
 
-### Test specification (internal testing)
+### Test definition (internal testing)
 
-Embedded specification (`payload`):
+Embedded definition (`payload`):
 
 ```json
 {
@@ -73,7 +73,7 @@ Embedded specification (`payload`):
   	    "name": "dtests",
   	    "instance": [
   	    ],
-  	    "specification": {
+  	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
 		    "version": ">1",
@@ -88,7 +88,7 @@ Embedded specification (`payload`):
 }
 ```
 
-Specification in a separate file (`path`):
+Definition in a separate file (`path`):
 
 ```json
 {
@@ -99,7 +99,7 @@ Specification in a separate file (`path`):
   	    "name": "dtests",
   	    "instance": [
   	    ],
-  	    "specification": {
+  	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
 		    "version": ">1",
@@ -111,9 +111,9 @@ Specification in a separate file (`path`):
 }
 ```
 
-### Both test service and test specification are present
+### Both test service and test definition are present
 
-Shown with separate file spec, but embedded payload is also possible.
+Shown with separate file definition, but embedded payload is also possible.
 
 ```json
 {
@@ -132,7 +132,7 @@ Shown with separate file spec, but embedded payload is also possible.
       		    }
     		}
   	    ],
-  	    "specification": {
+  	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
 		    "version": ">1",
