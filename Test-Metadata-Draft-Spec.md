@@ -8,6 +8,8 @@ If present in the RO-Crate, the `test` directory must contain a file named as fo
 
 `test-metadata.jsonld`
 
+In the simplest cases, only this file will be present; in the general case, the test directory might also include other files or directories, which would be referenced (directly or indirectly) by `test-metadata.jsonld`.
+
 ## Use cases
 
 Several scenarios are possible, according to whether:
