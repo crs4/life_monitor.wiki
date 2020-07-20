@@ -84,7 +84,7 @@ Embedded definition (`payload`):
 		},
 		"payload": {
 		    "content": "- doc: my test\n  job: my_job.yml\n  outputs:\n	out1:\n  	path: test-data/exp1.txt\n	out2:\n  	path: test-data/exp2.txt\n",
-		    "encoding": "none"
+		    "encoding": null
 		}
             }
 	}
