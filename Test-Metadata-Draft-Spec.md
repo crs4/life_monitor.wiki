@@ -8,9 +8,9 @@ The Life Monitor (LM) service is being developed to serve as a testing platform 
 
 If present in the RO-Crate, the `test` directory must contain a file named as follows:
 
-`test-metadata.jsonld`
+`test-metadata.json`
 
-In the simplest cases, only this file will be present; in the general case, the test directory might also include other files or directories, which would be referenced (directly or indirectly) by `test-metadata.jsonld`.
+In the simplest cases, only this file will be present; in the general case, the test directory might also include other files or directories, which would be referenced (directly or indirectly) by `test-metadata.json`.
 
 ## Use cases
 
@@ -30,7 +30,7 @@ Several scenarios are possible, according to whether:
 
 From the LM perspective it does not matter whether the workflow has been registered via an upload or a link to an external resource, since it's always possible to get it as an RO-Crate from the WFHub. In the case of a workflow registered as an RO-Crate, the test metadata can be provided by the crate creator in its final form as described here. For workflows registered as individual files, the user would need a way to specify the extra test data and metadata, which would then be included in the RO-Crate by WFHub. WFHub could enable this in several ways:
 
-* when only `test-metadata.jsonld` is needed (e.g., in the case of external testing), an extra file upload (or remote URL) slot could be provided.
+* when only `test-metadata.json` is needed (e.g., in the case of external testing), an extra file upload (or remote URL) slot could be provided.
 * when a full `test` directory tree is needed:
   * file upload is still viable, e.g., as a tar or zip archive
   * the remote URL slot could point to the test directory on the repository
@@ -44,7 +44,7 @@ As far as this spec is concerned, the only relevant distinction is between inter
 ```json
 {
     "tmpformat": "ro/workflow/test-metadata/0.1",
-    "@id": "test-metadata.jsonld",
+    "@id": "test-metadata.json",
     "test": [
 	{
   	    "name": "dtests",
@@ -71,7 +71,7 @@ Embedded definition (`payload`):
 ```json
 {
     "tmpformat": "ro/workflow/test-metadata/0.1",
-    "@id": "test-metadata.jsonld",
+    "@id": "test-metadata.json",
     "test": [
 	{
   	    "name": "dtests",
@@ -97,7 +97,7 @@ Definition in a separate file (`path`):
 ```json
 {
     "tmpformat": "ro/workflow/test-metadata/0.1",
-    "@id": "test-metadata.jsonld",
+    "@id": "test-metadata.json",
     "test": [
 	{
   	    "name": "dtests",
@@ -122,7 +122,7 @@ Shown with separate file definition, but embedded payload is also possible.
 ```json
 {
     "tmpformat": "ro/workflow/test-metadata/0.1",
-    "@id": "test-metadata.jsonld",
+    "@id": "test-metadata.json",
     "test": [
 	{
   	    "name": "dtests",
