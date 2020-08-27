@@ -2,16 +2,16 @@
 # Life Monitor
 
 For scientific workflows, the “collapse” over time of the software and services
-on which they depend for correct operation over time is destructive to their
+on which they depend for correct operation is destructive to their
 reusability and to the reproducibility of work for which they were used; in this
 case, "collapse" can be a change in API that is not backwards compatible, a
 regression in a tool whose version was not pinned, a change in URL of an
-external resources, etc.
+external resource, etc.
 
 Life Monitor aims to facilitate the periodic execution, monitoring and sharing
-of tests for workflows, ensuring that software collapse under the workflows is
-detected and communicated to the workflow authors, in the hope it will be
-solved thus extending the useful life of the workflow.
+of tests for workflows, ensuring that software collapse is
+detected and communicated to the authors, in the hope it will be
+solved thus extending the useful life of the workflows.
 
 
 ## Planned features
@@ -34,15 +34,6 @@ to be available by Oct. 2020.
 
 ## Workflow-RO-Crate Test specifications
 
-Life Monitor does not impose specific test definition mechanisms, but instead uses
-existing testing frameworks (e.g., [Galaxy
-Planemo](https://planemo.readthedocs.io)).
+Test definition in Life Monitor is based on an extension of the [Workflow-RO-Crate specification](https://github.com/workflowhub-eu/about/wiki/Workflow-RO-Crate) to include workflow tests. The definition of test parameters does not impose specific mechanisms, but instead leverages existing testing frameworks (e.g., [Galaxy Planemo](https://planemo.readthedocs.io)).
 
-However, the Life Monitor team is collaborating at the extension of the
-[Workflow-RO-Crate
-specification](https://github.com/workflowhub-eu/about/wiki/Workflow-RO-Crate)
-to include workflow tests.
-
-Here is a the current [[draft specification|Test-Metadata-Draft-Spec]].
-
-
+More details are available in the current [[draft specification|Test-Metadata-Draft-Spec]].
