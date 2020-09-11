@@ -80,7 +80,7 @@ Embedded definition (`payload`):
   	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
-		    "version": ">1",
+		    "version": ">1"
 		},
 		"payload": {
 		    "content": "- doc: my test\n  job: my_job.yml\n  outputs:\n	out1:\n  	path: test-data/exp1.txt\n	out2:\n  	path: test-data/exp2.txt\n",
@@ -106,7 +106,7 @@ Definition in a separate file (`path`):
   	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
-		    "version": ">1",
+		    "version": ">1"
 		},
 		"path": "path relative to the directory containing this file"
             }
@@ -139,7 +139,7 @@ Shown with separate file definition, but embedded payload is also possible.
   	    "definition": {
 		"test_engine": {
 		    "type": "planemo",
-		    "version": ">1",
+		    "version": ">1"
 		},
 		"path": "path relative to the directory containing this file"
             }
