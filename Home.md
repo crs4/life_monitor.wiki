@@ -14,7 +14,7 @@ detected and communicated to the authors, in the hope it will be
 solved thus extending the useful life of the workflows.
 
 
-## Planned features
+## Goals
 
 * Provide a central aggregation point for your workflow test statuses and outputs
   from various testing bots (e.g., TravisCI, GitHub Actions, your own
@@ -25,11 +25,27 @@ solved thus extending the useful life of the workflows.
   workflows.
 * REST API
 
-## Status
+## Road map
 
-Life Monitor is still in early development.  We expect the first version
-including the ability to monitor tests running on Jenkins and TravisCI services
-to be available by Oct. 2020.
+Life Monitor is still in early development.  Here is our planned development road map.
+
+
+* End of 2020
+  * Support for receiving workflow POSTs as Workflow RO-crate;
+  * Relatively stable interface and implementation for test outcome retrieval;
+  * Complete first version of [Workflow RO-crate draft test specification](Test-Metadata-Draft-Spec);
+  * Support monitoring tests running on external testing services (`test.instance` within the WRO-crate test specs).
+
+* Mid 2021
+  * Support for receiving workflow POSTs in non ro-crate format;
+  * Tooling to support Workflow RO-crate test specification:
+    * Template creation (maybe user-guided, through a wizard);
+    * Validation tool;
+    * Possibly integrated in existing RO-crate support tools (e.g., [ro-crate-py](https://github.com/ResearchObject/ro-crate-py)).
+
+* Later
+  * Internal testing service managed by LifeMonitor;
+  * Programmable periodic test execution.
 
 
 ## Workflow-RO-Crate Test specifications
