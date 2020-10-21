@@ -6,7 +6,7 @@ The Life Monitor (LM) service is being developed to serve as a testing platform 
 
 ## File and directory layout
 
-If present in the RO-Crate, the `test` directory must contain a file named as follows:
+A Workflow RO-Crate includes Life Monitor tests if it contains a `test` directory which, in turn, contains a file named:
 
 `test-metadata.json`
 
