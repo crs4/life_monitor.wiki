@@ -1,6 +1,6 @@
 # Workflow Testing RO-Crate
 
-Please note this is a draft, subject to change.
+Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
 
 Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of the main computational workflow stored in the crate.
 
