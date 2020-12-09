@@ -1,5 +1,7 @@
 # Workflow Testing RO-Crate
 
+**NOTE: for an initial implementation see https://github.com/ResearchObject/ro-crate-py/pull/38**
+
 **NOTE: the previous version of the test metadata spec (currently used by Life Monitor) is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec). This spec is meant to soon replace the old one.**
 
 Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
