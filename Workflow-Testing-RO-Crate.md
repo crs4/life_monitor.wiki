@@ -1,6 +1,6 @@
 # Workflow Testing RO-Crate
 
-**NOTE: the previous version of the test metadata spec (currently used by Life Monitor) is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec)**
+**NOTE: the previous version of the test metadata spec (currently used by Life Monitor) is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec). This spec is meant to soon replace the old one.**
 
 Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
 
