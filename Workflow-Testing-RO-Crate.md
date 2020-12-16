@@ -6,9 +6,9 @@
 
 Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
 
-Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of the main computational workflow stored in the crate.
+Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of computational workflows stored in the crate.
 
-[Life Monitor](https://github.com/crs4/life_monitor) uses Workflow RO-Crates augmented with test metadata as a format where authors can specify a set of test suites associated with a workflow. The Life Monitor service aims to provide two main functionalities:
+[Life Monitor](https://github.com/crs4/life_monitor) uses Workflow RO-Crates augmented with test metadata as a format where authors can describe test suites associated with workflows. The Life Monitor service aims to provide two main functionalities:
 
 * Monitor workflow tests being executed on one or more Continuous Integration (CI) services. In this case the test metadata specifies a series of test **instances**, corresponding to execution jobs of the test suite on the testing service(s).
 
@@ -21,28 +21,32 @@ This section uses terminology from the [RO-Crate 1.1 specification](https://w3id
 The **context** used by Workflow Testing RO-Crates is an extension of the [RO-Crate 1.1 context](https://www.researchobject.org/ro-crate/1.1/context.jsonld) that includes test-specific classes and properties defined in the [test RO-Terms vocabulary](https://github.com/ResearchObject/ro-terms/blob/master/test/vocabulary.csv):
 
 ```json
-"@context": [
+[
     "https://w3id.org/ro/crate/1.1/context",
     {
         "TestSuite": "https://w3id.org/ro/terms/test#TestSuite",
         "TestInstance": "https://w3id.org/ro/terms/test#TestInstance",
         "TestService": "https://w3id.org/ro/terms/test#TestService",
         "TestDefinition": "https://w3id.org/ro/terms/test#TestDefinition",
+        "PlanemoEngine": "https://w3id.org/ro/terms/test#PlanemoEngine",
+        "JenkinsService": "https://w3id.org/ro/terms/test#JenkinsService",
+        "TravisService": "https://w3id.org/ro/terms/test#TravisService",
         "instance": "https://w3id.org/ro/terms/test#instance",
         "runsOn": "https://w3id.org/ro/terms/test#runsOn",
         "resource": "https://w3id.org/ro/terms/test#resource",
-        "definition": "https://w3id.org/ro/terms/test#definition"
+        "definition": "https://w3id.org/ro/terms/test#definition",
+        "engineVersion": "https://w3id.org/ro/terms/test#engineVersion"
     }
 ]
 ```
 
-A Workflow Testing RO-Crate must be a valid Workflow RO-Crate (e.g., it has to contain a Main Workflow). As specified in the Workflow RO-Crate spec, the crate COULD contain a dataset data entity of type `"Dataset"` named "test". If present, the "test" data entity COULD refer to one or more test suites via the `hasPart` property:
+A Workflow Testing RO-Crate must be a valid Workflow RO-Crate (e.g., it has to contain a Main Workflow). As specified in the Workflow RO-Crate spec, the crate COULD contain a dataset data entity of type `"Dataset"` named "test". If present, the "test" data entity COULD refer to one or more test suites via the `about` property:
 
 ```json
 {
     "@id": "test/",
     "@type": "Dataset",
-    "hasPart": [
+    "about": [
         {
             "@id": "#test1"
         },
@@ -55,12 +59,13 @@ A Workflow Testing RO-Crate must be a valid Workflow RO-Crate (e.g., it has to c
 
 ### Test suite
 
-A test suite describes a set of tests for a computational workflow. A test suite is represented by a context entity of type `"TestSuite"`. A test suite MUST refer either to one or more test instances (via the `instance` property) or to a test definition (via the `definition` property) or both:
+A test suite describes a set of tests for a computational workflow. It is represented by a context entity of type `"TestSuite"`. A test suite MUST refer either to one or more test instances (via the `instance` property) or to a test definition (via the `definition` property) or both. Additionally, a test suite MUST refer to the tested workflow via `mainEntity`.
 
 ```json
 {
     "@id": "#test1",
     "@type": "TestSuite",
+    "mainEntity": {"@id": "sort-and-change-case.ga"},
     "instance": [
         {"@id": "#test1_1"}
     ],
@@ -76,7 +81,7 @@ A test instance is a specific job that executes a test suite on a test service. 
 {
     "@id": "#test1_1",
     "@type": "TestInstance",
-    "runsOn": {"@id": "#jenkins"},
+    "runsOn": {"@id": "https://w3id.org/ro/terms/test#JenkinsService"},
     "url": "http://example.org/jenkins",
     "resource": "job/tests/"
 }
@@ -88,7 +93,7 @@ A test service is a software service where tests can be run. It is represented b
 
 ```json
 {
-    "@id": "#jenkins",
+    "@id": "https://w3id.org/ro/terms/test#JenkinsService",
     "@type": "TestService",
     "name": "Jenkins",
     "url": {"@id": "https://www.jenkins.io"}
@@ -97,7 +102,7 @@ A test service is a software service where tests can be run. It is represented b
 
 ### Test definition
 
-A test definition is a set of metadata that describes how to run a test suite. It is represented by a data entity of type `["File", "TestDefinition"]`. A test definition MUST refer to the test engine it is written for via the `conformsTo` property:
+A test definition is a set of metadata that describes how to run a test suite. It is represented by a data entity of type `["File", "TestDefinition"]`. A test definition MUST refer to the test engine it is written for via `conformsTo` and to the engine's version via `engineVersion`:
 
 ```json
 {
@@ -106,7 +111,8 @@ A test definition is a set of metadata that describes how to run a test suite. I
         "File",
         "TestDefinition"
     ],
-    "conformsTo": {"@id": "#planemo"}
+    "conformsTo": {"@id": "https://w3id.org/ro/terms/test#PlanemoEngine"},
+    "engineVersion": ">=0.70"
 },
 ```
 
@@ -116,11 +122,10 @@ A test engine is a software application that runs workflow tests according to a 
 
 ```json
 {
-    "@id": "#planemo",
+    "@id": "https://w3id.org/ro/terms/test#PlanemoEngine",
     "@type": "SoftwareApplication",
     "name": "Planemo",
-    "url": {"@id": "https://github.com/galaxyproject/planemo"},
-    "version": ">=0.70"
+    "url": {"@id": "https://github.com/galaxyproject/planemo"}
 }
 ```
 
@@ -137,10 +142,14 @@ An example of Workflow Testing RO-Crate metadata.
             "TestInstance": "https://w3id.org/ro/terms/test#TestInstance",
             "TestService": "https://w3id.org/ro/terms/test#TestService",
             "TestDefinition": "https://w3id.org/ro/terms/test#TestDefinition",
+            "PlanemoEngine": "https://w3id.org/ro/terms/test#PlanemoEngine",
+            "JenkinsService": "https://w3id.org/ro/terms/test#JenkinsService",
+            "TravisService": "https://w3id.org/ro/terms/test#TravisService",
             "instance": "https://w3id.org/ro/terms/test#instance",
             "runsOn": "https://w3id.org/ro/terms/test#runsOn",
             "resource": "https://w3id.org/ro/terms/test#resource",
-            "definition": "https://w3id.org/ro/terms/test#definition"
+            "definition": "https://w3id.org/ro/terms/test#definition",
+            "engineVersion": "https://w3id.org/ro/terms/test#engineVersion"
         }
     ],
     "@graph": [
@@ -196,7 +205,7 @@ An example of Workflow Testing RO-Crate metadata.
         {
             "@id": "test/",
             "@type": "Dataset",
-            "hasPart": [
+            "about": [
                 {
                     "@id": "#test1"
                 }
@@ -225,6 +234,9 @@ An example of Workflow Testing RO-Crate metadata.
             "@id": "#test1",
             "name": "test1",
             "@type": "TestSuite",
+            "mainEntity": {
+                "@id": "sort-and-change-case.ga"
+            },
             "instance": [
                 {"@id": "#test1_1"}
             ],
@@ -234,7 +246,7 @@ An example of Workflow Testing RO-Crate metadata.
             "@id": "#test1_1",
             "name": "test1_1",
             "@type": "TestInstance",
-            "runsOn": {"@id": "#jenkins"},
+            "runsOn": {"@id": "https://w3id.org/ro/terms/test#JenkinsService"},
             "url": "http://example.org/jenkins",
             "resource": "job/tests/"
         },
@@ -244,20 +256,20 @@ An example of Workflow Testing RO-Crate metadata.
                 "File",
                 "TestDefinition"
             ],
-            "conformsTo": {"@id": "#planemo"}
+            "conformsTo": {"@id": "https://w3id.org/ro/terms/test#PlanemoEngine"},
+            "engineVersion": ">=0.70"
         },
         {
-            "@id": "#jenkins",
+            "@id": "https://w3id.org/ro/terms/test#JenkinsService",
             "@type": "TestService",
             "name": "Jenkins",
             "url": {"@id": "https://www.jenkins.io"}
         },
         {
-            "@id": "#planemo",
+            "@id": "https://w3id.org/ro/terms/test#PlanemoEngine",
             "@type": "SoftwareApplication",
             "name": "Planemo",
-            "url": {"@id": "https://github.com/galaxyproject/planemo"},
-            "version": ">=0.70"
+            "url": {"@id": "https://github.com/galaxyproject/planemo"}
         }
     ]
 }
