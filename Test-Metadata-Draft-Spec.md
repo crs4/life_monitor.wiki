@@ -1,8 +1,6 @@
 # Test Metadata Draft Specification
 
-**NOTE: a newer version of the test metadata spec has been drafted: [Workflow Testing RO-Crate](https://github.com/crs4/life_monitor/wiki/Workflow-Testing-RO-Crate)**
-
-Please note this is a draft, subject to change. Please leave any comments here: https://github.com/crs4/life_monitor/issues/15.
+**NOTE: this spec is now obsolete. The new one is available at [Workflow Testing RO-Crate](https://github.com/crs4/life_monitor/wiki/Workflow-Testing-RO-Crate)**
 
 The Life Monitor (LM) service is being developed to serve as a testing platform for workflows registered in the [WorkflowHub](https://about.workflowhub.eu) (WFHub). The [Workflow RO-Crate spec](https://github.com/workflowhub-eu/about/blob/master/Workflow-RO-Crate.md) allows for an optional `test` subdirectory to hold tests. This document describes how to structure the metadata within the `test` directory so that it can be consumed by the LM.
 
