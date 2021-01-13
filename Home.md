@@ -33,7 +33,7 @@ Life Monitor is still in early development.  Here is our planned development roa
 * End of 2020
   * Support for receiving workflow POSTs as Workflow RO-crate;
   * Relatively stable interface and implementation for test outcome retrieval;
-  * Complete first version of [Workflow RO-crate draft test specification](Test-Metadata-Draft-Spec);
+  * Complete first version of Workflow RO-crate draft test specification;
   * Support monitoring tests running on external testing services (`test.instance` within the WRO-crate test specs).
 
 * Mid 2021
@@ -50,6 +50,4 @@ Life Monitor is still in early development.  Here is our planned development roa
 
 ## Workflow-RO-Crate Test specifications
 
-Test definition in Life Monitor is based on an extension of the [Workflow-RO-Crate specification](https://github.com/workflowhub-eu/about/wiki/Workflow-RO-Crate) to include workflow tests. The definition of test parameters does not impose specific mechanisms, but instead leverages existing testing frameworks (e.g., [Galaxy Planemo](https://planemo.readthedocs.io)).
-
-More details are available in the current [[draft specification|Test-Metadata-Draft-Spec]].
+Test definition in Life Monitor is based on the [Workflow-Testing-RO-Crate](https://github.com/crs4/life_monitor/wiki/Workflow-Testing-RO-Crate) format. The definition of test parameters does not impose specific mechanisms, but instead leverages existing testing frameworks (e.g., [Galaxy Planemo](https://planemo.readthedocs.io)).
