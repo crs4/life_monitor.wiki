@@ -1,14 +1,12 @@
 # Workflow Testing RO-Crate
 
-**NOTE: for an initial implementation see https://github.com/ResearchObject/ro-crate-py/pull/38**
-
-**NOTE: the previous version of the test metadata spec (currently used by Life Monitor) is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec). This spec is meant to soon replace the old one.**
-
 Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
 
-Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of computational workflows stored in the crate.
+Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of computational workflows stored in the crate. [Life Monitor](https://github.com/crs4/life_monitor) uses this as an exchange format that allows RO-Crate authors to describe test suites associated with workflows.
 
-[Life Monitor](https://github.com/crs4/life_monitor) uses Workflow RO-Crates augmented with test metadata as a format where authors can describe test suites associated with workflows. The Life Monitor service aims to provide two main functionalities:
+## Introduction
+
+The Life Monitor service aims to provide two main functionalities:
 
 * Monitor workflow tests being executed on one or more Continuous Integration (CI) services. In this case the test metadata specifies a series of test **instances**, corresponding to execution jobs of the test suite on the testing service(s).
 
@@ -274,3 +272,8 @@ An example of Workflow Testing RO-Crate metadata.
     ]
 }
 ```
+
+## Notes
+
+* The format described here is supported by the [ro-crate-py](https://github.com/ResearchObject/ro-crate-py) package. See https://github.com/ResearchObject/ro-crate-py/pull/38 for a background on its introduction.
+* The previous version of the test metadata spec is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec).
