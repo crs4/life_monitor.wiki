@@ -2,7 +2,7 @@
 
 Please note this is a draft, subject to change. You can leave any comments [here](https://github.com/crs4/life_monitor/issues/51).
 
-Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of computational workflows stored in the crate. [Life Monitor](https://github.com/crs4/life_monitor) uses this as an exchange format that allows RO-Crate authors to describe test suites associated with workflows.
+Workflow Testing RO-Crate is a specialization of [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) that supports additional metadata related to the testing of computational workflows. [Life Monitor](https://github.com/crs4/life_monitor) uses this as an exchange format that allows RO-Crate authors to describe test suites associated with workflows.
 
 ## Introduction
 
@@ -29,6 +29,7 @@ The **context** used by Workflow Testing RO-Crates is an extension of the [RO-Cr
         "PlanemoEngine": "https://w3id.org/ro/terms/test#PlanemoEngine",
         "JenkinsService": "https://w3id.org/ro/terms/test#JenkinsService",
         "TravisService": "https://w3id.org/ro/terms/test#TravisService",
+        "GithubService": "https://w3id.org/ro/terms/test#GithubService",
         "instance": "https://w3id.org/ro/terms/test#instance",
         "runsOn": "https://w3id.org/ro/terms/test#runsOn",
         "resource": "https://w3id.org/ro/terms/test#resource",
@@ -38,26 +39,29 @@ The **context** used by Workflow Testing RO-Crates is an extension of the [RO-Cr
 ]
 ```
 
-A Workflow Testing RO-Crate must be a valid Workflow RO-Crate (e.g., it has to contain a Main Workflow). As specified in the Workflow RO-Crate spec, the crate COULD contain a dataset data entity of type `"Dataset"` named "test". If present, the "test" data entity COULD refer to one or more test suites via the `about` property:
+The most recent version of the context is available from https://github.com/ResearchObject/ro-terms/blob/master/test/context.json.
+
+A Workflow Testing RO-Crate MUST be a valid [Workflow RO-Crate](https://about.workflowhub.eu/Workflow-RO-Crate/) (e.g., it has to contain a *Main Workflow*). In addition, it COULD refer to one or more test suites from the root data entity via the `mentions` property:
 
 ```json
 {
-    "@id": "test/",
+    "@id": "./",
     "@type": "Dataset",
-    "about": [
+    "mentions": [
         {
             "@id": "#test1"
         },
         {
             "@id": "#test2"
         }
-    ]
+    ],
+    ...
 }
 ```
 
 ### Test suite
 
-A test suite describes a set of tests for a computational workflow. It is represented by a context entity of type `"TestSuite"`. A test suite MUST refer either to one or more test instances (via the `instance` property) or to a test definition (via the `definition` property) or both. Additionally, a test suite MUST refer to the tested workflow via `mainEntity`.
+A test suite describes a set of tests for a computational workflow. It is represented by a context entity of type `"TestSuite"`. A test suite MUST refer either to one or more test instances (via the `instance` property) or to a test definition (via the `definition` property) or both. Additionally, a test suite SHOULD refer to the tested workflow via `mainEntity`.
 
 ```json
 {
@@ -143,6 +147,7 @@ An example of Workflow Testing RO-Crate metadata.
             "PlanemoEngine": "https://w3id.org/ro/terms/test#PlanemoEngine",
             "JenkinsService": "https://w3id.org/ro/terms/test#JenkinsService",
             "TravisService": "https://w3id.org/ro/terms/test#TravisService",
+            "GithubService": "https://w3id.org/ro/terms/test#GithubService",
             "instance": "https://w3id.org/ro/terms/test#instance",
             "runsOn": "https://w3id.org/ro/terms/test#runsOn",
             "resource": "https://w3id.org/ro/terms/test#resource",
@@ -175,9 +180,6 @@ An example of Workflow Testing RO-Crate metadata.
                     "@id": "sort-and-change-case.ga"
                 },
                 {
-                    "@id": "test/"
-                },
-                {
                     "@id": "LICENSE"
                 },
                 {
@@ -185,6 +187,11 @@ An example of Workflow Testing RO-Crate metadata.
                 },
                 {
                     "@id": "test/test1/sort-and-change-case-test.yml"
+                }
+            ],
+            "mentions": [
+                {
+                    "@id": "#test1"
                 }
             ]
         },
@@ -199,15 +206,6 @@ An example of Workflow Testing RO-Crate metadata.
                 "@id": "#galaxy"
             },
             "name": "sort-and-change-case"
-        },
-        {
-            "@id": "test/",
-            "@type": "Dataset",
-            "about": [
-                {
-                    "@id": "#test1"
-                }
-            ]
         },
         {
             "@id": "LICENSE",
@@ -272,8 +270,3 @@ An example of Workflow Testing RO-Crate metadata.
     ]
 }
 ```
-
-## Notes
-
-* The format described here is supported by the [ro-crate-py](https://github.com/ResearchObject/ro-crate-py) package. See https://github.com/ResearchObject/ro-crate-py/pull/38 for a background on its introduction.
-* The previous version of the test metadata spec is [here](https://github.com/crs4/life_monitor/wiki/Test-Metadata-Draft-Spec).
